@@ -6491,3 +6491,18 @@
 2026-12-16 00:46:29 no chart open
 2026-12-16 00:47:00 no chart open
 2026-12-16 00:47:30 no chart open
+2026-12-16 00:48:03 no chart open
+2026-12-16 00:48:59 no chart open
+2026-12-16 00:49:30 no chart open
+2026-12-16 00:50:01 no chart open
+2026-12-16 00:50:31 no chart open
+2026-12-16 00:51:03 no chart open
+2026-12-16 00:51:34 no chart open
+2026-12-16 00:52:05 no chart open
+2026-12-16 00:52:36 no chart open
+2026-12-16 00:53:36 status error: TimeoutError The read operation timed out
+2026-12-16 00:54:07 no chart open
+2026-12-16 00:54:38 no chart open
+2026-12-16 00:55:09 no chart open
+2026-12-16 00:55:39 no chart open
+2026-12-16 00:56:10 no chart open
