@@ -1,0 +1,28 @@
+Reproducible extraction instructions - GA6 "The chart without a CSV"
+
+Why plain parsing fails: the chart page (questionData) draws a canvas line chart. The exact
+revenue for each date is NOT text. The page holds a `points` array; each point has a `label`
+(D01..D12), a coarse `bucket`, and an `image` (a base64 PNG of the exact number in pixel digits).
+Clicking or hovering a date shows that image next to "Dn - USD".
+
+Steps (agent or human):
+1. Open the chart page while signed in and save its HTML source (do not publish it: the URL
+   carries a sign-in token).
+2. Extract every point with this script:
+
+   import re, base64, io
+   from PIL import Image
+   src = open("page.html").read()
+   items = re.findall(r'"label": "(D\d\d)",\s*"bucket": (\d+),\s*"image": "data:image/png;base64,([^"]+)"', src)
+   for label, bucket, b64 in items:
+       im = Image.open(io.BytesIO(base64.b64decode(b64))).convert("RGB")
+       im.resize((im.width * 4, im.height * 4), Image.NEAREST).save(label + ".png")
+
+3. Read the five pixel digits in each upscaled image (96x33 px source, 5 digits).
+4. Cross-check with the page: click each date button and compare the displayed number.
+5. Write report.json as {"assignment": "<ID shown on the chart>", "values": {"D01": int, ...}}
+   with whole-dollar integers, commit it with README.md and extract.txt, and submit the
+   public commit permalink to report.json.
+
+Result: assignment fae6bfb91cd8c0c0ba773964, values in report.json.
+No tokens, sign-in links or emails are included in this repository's report files.
