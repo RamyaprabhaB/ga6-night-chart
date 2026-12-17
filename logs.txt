@@ -8076,3 +8076,5 @@
 2026-12-16 21:54:26 gemini fallback gemini-2.5-flash HTTP 404
 2026-12-16 21:54:26 attempt failed: RuntimeError could not extract assignment/values (assignment='ENTIAL', dates=0)
 2026-12-16 21:54:26 EVENT [error] attempt_failed: Attempt 1/8 failed: RuntimeError: could not extract assignment/values (assignment='ENTIAL', dates=0)
+2026-12-17 01:19:22 [actions] polling /night-chart-status every 30s for 21000s (standby while AWS is live)
+2026-12-17 01:19:22 EVENT [warn] takeover: AWS watcher went quiet — GitHub Actions backup is now checking every 30s
